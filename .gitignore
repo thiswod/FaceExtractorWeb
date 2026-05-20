@@ -1,0 +1,16 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+.DS_Store
+
+## Publish output
+publish/
+
+## IDE
+.vs/
+.vscode/
+*.csproj.user

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>FaceExtractorWeb</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FaceAiSharp.Bundle" Version="0.5.23" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.17.0" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="Serilog.Settings.Configuration" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+  </ItemGroup>
+
+  <!-- Always copy ONNX Runtime native libs for ALL platforms (build on Windows, deploy to Linux) -->
+  <Target Name="CopyOnnxRuntimeNative" AfterTargets="AfterBuild;AfterPublish">
+    <ItemGroup>
+      <OnnxRuntimeNative Include="$(NuGetPackageRoot)microsoft.ml.onnxruntime\1.17.0\runtimes\win-x64\native\onnxruntime.dll" />
+      <OnnxRuntimeNative Include="$(NuGetPackageRoot)microsoft.ml.onnxruntime\1.17.0\runtimes\win-x64\native\onnxruntime_providers_shared.dll" />
+      <OnnxRuntimeNative Include="$(NuGetPackageRoot)microsoft.ml.onnxruntime\1.17.0\runtimes\linux-x64\native\libonnxruntime.so" />
+    </ItemGroup>
+    <Copy SourceFiles="@(OnnxRuntimeNative)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Copy Condition="'$(PublishDir)' != ''" SourceFiles="@(OnnxRuntimeNative)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

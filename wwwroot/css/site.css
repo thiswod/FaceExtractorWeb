@@ -1,0 +1,209 @@
+body {
+    background: #f5f6fa;
+    font-size: 14px;
+}
+
+.navbar-brand svg {
+    vertical-align: -4px;
+}
+
+/* ── 文件列表 ── */
+.file-list {
+    max-height: 420px;
+    overflow-y: auto;
+    min-height: 200px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid #f0f0f0;
+    user-select: none;
+}
+
+.file-item:hover {
+    background: #eef2ff;
+}
+
+.file-item.selected {
+    background: #dbeafe;
+}
+
+.file-item .file-icon {
+    width: 20px;
+    text-align: center;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.file-item .file-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-item .file-size {
+    color: #888;
+    font-size: 12px;
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+.file-item .file-check {
+    width: 18px;
+    height: 18px;
+    margin-left: 8px;
+    accent-color: #2563eb;
+}
+
+/* ── 面包屑 ── */
+.breadcrumb-item + .breadcrumb-item::before {
+    content: "/";
+}
+
+.breadcrumb-item a {
+    color: #2563eb;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+    text-decoration: underline;
+}
+
+/* ── 已选列表 ── */
+.selected-list {
+    max-height: 180px;
+    overflow-y: auto;
+    min-height: 60px;
+}
+
+.selected-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+}
+
+.selected-item .selected-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.selected-item .selected-remove {
+    color: #dc2626;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0 4px;
+    opacity: 0.6;
+}
+
+.selected-item .selected-remove:hover {
+    opacity: 1;
+}
+
+/* ── 任务列表 ── */
+.job-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.job-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 12px;
+}
+
+.job-item:last-child {
+    border-bottom: none;
+}
+
+.job-status {
+    width: 70px;
+    text-align: center;
+}
+
+.job-info {
+    flex: 1;
+}
+
+.job-info .job-title {
+    font-weight: 500;
+}
+
+.job-info .job-detail {
+    font-size: 12px;
+    color: #666;
+    margin-top: 2px;
+}
+
+.job-actions {
+    white-space: nowrap;
+}
+
+/* ── 进度详情 ── */
+#progressContent {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.progress .progress-bar {
+    transition: width 0.3s;
+}
+
+/* ── 加载状态 ── */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
+
+.spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ddd;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── 日志面板 ── */
+.log-panel {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 6px;
+    padding: 8px 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.log-panel-title {
+    color: #888;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.log-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人脸检测提取工具</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/site.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-2">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M20 21a8 8 0 1 0-16 0"/>
+                </svg>
+                人脸检测提取工具
+            </span>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-secondary" id="lblPort">:8080</span>
+                <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#settingsModal">
+                    &#9881; 设置
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-3">
+        <div class="row g-3">
+            <!-- 左侧: 文件浏览 -->
+            <div class="col-md-8">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>&#128193; 浏览服务器文件</span>
+                        <span class="text-muted small" id="lblCurrentPath">/</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="d-flex align-items-center px-3 py-2 border-bottom bg-light">
+                            <button class="btn btn-sm btn-outline-secondary me-2" id="btnGoUp" title="上级目录">&#11014; 上级</button>
+                            <ol class="breadcrumb mb-0 small flex-grow-1" id="breadcrumb"></ol>
+                            <button class="btn btn-sm btn-outline-primary me-2" id="btnSelectAll">全选</button>
+                            <span class="badge bg-info" id="lblFileCount">0 个视频</span>
+                        </div>
+                        <div id="fileList" class="file-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧: 已选文件 + 操作 -->
+            <div class="col-md-4">
+                <div class="card mb-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>&#128203; 已选文件</span>
+                        <div>
+                            <button class="btn btn-sm btn-outline-danger me-1" id="btnClearSelected" style="display:none">清空</button>
+                            <span class="badge bg-primary" id="lblSelectedCount">0</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="selectedList" class="selected-list"></div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary w-100" id="btnStart" disabled>
+                            &#9654; 开始批量处理
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 当前任务进度 -->
+                <div class="card" id="progressCard" style="display:none">
+                    <div class="card-header">&#128200; 当前进度</div>
+                    <div class="card-body">
+                        <div id="progressContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 任务队列 -->
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">&#128220; 任务队列</div>
+                    <div class="card-body p-0">
+                        <div id="jobList" class="job-list"></div>
+                        <div id="jobEmpty" class="text-center text-muted py-4">暂无任务</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 运行日志 -->
+        <div class="row mt-3" id="logCardRow" style="display:none">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>&#128214; 运行日志</span>
+                        <a id="logDownloadLink" href="#" class="btn btn-sm btn-outline-secondary" target="_blank" style="display:none">下载</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="logCardContent" class="log-panel" style="max-height:300px;border-radius:0;border:none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置弹窗 -->
+    <div class="modal fade" id="settingsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">&#9881; 设置</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">输出目录</label>
+                        <input type="text" class="form-control" id="inputOutputDir">
+                        <div class="form-text">处理结果将保存到此目录下，按视频名分文件夹存放。</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="btnSaveSettings">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
